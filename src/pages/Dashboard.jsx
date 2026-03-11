@@ -24,7 +24,7 @@ const Dashboard = () => {
 
   const fetchUsers = async (userId) => {
     try {
-      const response = await axios.get('http://localhost:3000/api/users', {
+      const response = await axios.get('/api/users', {
         headers: {
           'x-user-id': userId
         }
@@ -68,7 +68,7 @@ const Dashboard = () => {
 
     try {
       const updateData = { [permissionType]: !currentValue };
-      await axios.patch(`http://localhost:3000/api/users/${userId}/permissions`, updateData, {
+      await axios.patch(`/api/users/${userId}/permissions`, updateData, {
         headers: {
           'x-user-id': currentUser._id
         }

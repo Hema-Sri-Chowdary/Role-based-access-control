@@ -22,7 +22,7 @@ const Login = () => {
 
     setLoading(true);
     try {
-      const endpoint = isRegistering ? 'http://localhost:3000/api/register' : 'http://localhost:3000/api/login';
+      const endpoint = isRegistering ? '/api/register' : '/api/login';
       const response = await axios.post(endpoint, {
         username: username.trim().toLowerCase(),
         password: password.trim()
