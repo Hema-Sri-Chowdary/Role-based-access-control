@@ -22,8 +22,8 @@ const Login = () => {
     setLoading(true);
     try {
       const response = await axios.post('http://localhost:3000/api/login', {
-        username,
-        password
+        username: username.trim().toLowerCase(),
+        password: password.trim()
       });
 
       // Save user to local storage
