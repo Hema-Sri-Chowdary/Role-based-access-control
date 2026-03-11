@@ -27,11 +27,11 @@ const seedUsers = async () => {
   const count = await User.countDocuments();
   if (count === 0) {
     await User.insertMany([
-      { username: 'admin1', password: 'password', role: 'admin', permissions: { read: true, write: true } },
-      { username: 'admin2', password: 'password', role: 'admin', permissions: { read: true, write: true } },
-      { username: 'user1', password: 'password', role: 'normal', permissions: { read: true, write: false } },
-      { username: 'user2', password: 'password', role: 'normal', permissions: { read: false, write: false } },
-      { username: 'user3', password: 'password', role: 'normal', permissions: { read: false, write: false } }
+      { username: 'admin1', password: 'AdminPass', role: 'admin', permissions: { read: true, write: true } },
+      { username: 'admin2', password: 'AdminPass', role: 'admin', permissions: { read: true, write: true } },
+      { username: 'user1', password: 'UserPass', role: 'normal', permissions: { read: true, write: false } },
+      { username: 'user2', password: 'UserPass', role: 'normal', permissions: { read: false, write: false } },
+      { username: 'user3', password: 'UserPass', role: 'normal', permissions: { read: false, write: false } }
     ]);
     console.log('Inital users seeded!');
   }
