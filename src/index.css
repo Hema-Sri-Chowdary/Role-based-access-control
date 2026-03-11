@@ -1,6 +1,6 @@
 :root {
-  --primary: #8b5cf6;
-  --primary-hover: #7c3aed;
+  --primary: #000000;
+  --primary-hover: #333333;
   --bg-gradient: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
   --text-main: #1e293b;
   --text-muted: #64748b;

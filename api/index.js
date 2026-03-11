@@ -64,6 +64,39 @@ app.post('/api/login', async (req, res) => {
   }
 });
 
+// Register user
+app.post('/api/register', async (req, res) => {
+  await connectDB();
+  await seedUsers();
+
+  const { username, password } = req.body;
+  try {
+    const existing = await User.findOne({ username });
+    if (existing) {
+      return res.status(400).json({ message: 'Username already exists' });
+    }
+    
+    // Automatically make first non-seeded user a normal user. 
+    // In a real app, admins would assign roles.
+    const user = new User({ 
+      username, 
+      password, 
+      role: 'normal',
+      permissions: { read: false, write: false }
+    });
+    await user.save();
+    
+    res.status(201).json({
+      _id: user._id,
+      username: user.username,
+      role: user.role,
+      permissions: user.permissions
+    });
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+});
+
 // Auth Middleware (Basic simulation using generic headers instead of real JWT for simplicity)
 const authMiddleware = async (req, res, next) => {
   await connectDB();
